@@ -1,0 +1,37 @@
+# ===== Environment / rahasia =====
+.env
+.env.*
+!.env.example
+
+# ===== Dependencies =====
+node_modules/
+
+# ===== Hasil build =====
+dist/
+build/
+.next/
+.nuxt/
+out/
+.vite/
+coverage/
+
+# ===== Upload file dari user (kalau backend nyimpen file) =====
+backend/uploads/
+
+# ===== Log =====
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== Cache =====
+.cache/
+.eslintcache
+
+# ===== OS & editor =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
