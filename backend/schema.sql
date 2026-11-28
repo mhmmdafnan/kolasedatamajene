@@ -6,10 +6,10 @@
 -- Untuk mengosongkan database saat development, jalankan reset-dev.sql dulu.
 -- =====================================================================
 
-CREATE DATABASE IF NOT EXISTS pembinaan_statistik
+CREATE DATABASE IF NOT EXISTS dashboard_pembinaan
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
-USE pembinaan_statistik;
+USE dashboard_pembinaan;
 
 SET NAMES utf8mb4;
 
