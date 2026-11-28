@@ -1,65 +1,92 @@
 import jwt from 'jsonwebtoken';
-import { pool } from '../db.js';
+import { pool } from '../config/db.js';
+import { env } from '../config/env.js';
+import { HttpError, forbidden, unauthorized } from '../utils/httpError.js';
+import { isLoggedIn, isSuperAdmin, ROLES } from '../utils/permissions.js';
 
-const cookieOptions = () => ({
-  httpOnly: true,
-  secure: process.env.COOKIE_SECURE === 'true',
-  sameSite: 'lax',
-  path: '/',
-  maxAge: 8 * 60 * 60 * 1000
-});
+const COOKIE_NAME = 'ps_session';
+const ISSUER = 'pembinaan-statistik';
+const MAX_AGE_MS = 8 * 60 * 60 * 1000;
 
+const baseCookie = () => ({ httpOnly: true, secure: env.cookieSecure, sameSite: 'lax', path: '/' });
+
+export const SESSION_USER_SELECT = `SELECT u.id, u.name, u.email, u.role, u.institution_id, i.name AS institution_name,
+  u.is_active, u.must_change_password, UNIX_TIMESTAMP(u.password_changed_at) AS pwd_ts
+  FROM users u LEFT JOIN institutions i ON i.id = u.institution_id`;
+
+/**
+ * Token menyimpan ID user dan "versi password" (waktu terakhir password diganti).
+ * Kalau password diganti/di-reset, semua sesi lama otomatis tidak berlaku.
+ */
 export function setAuthCookie(res, user) {
   const token = jwt.sign(
-    { sub: String(user.id), role: user.role, email: user.email },
-    process.env.JWT_SECRET,
-    { expiresIn: '8h', issuer: 'pembinaan-statistik' }
+    { sub: String(user.id), pv: Number(user.pwd_ts || 0) },
+    env.jwtSecret,
+    { expiresIn: '8h', issuer: ISSUER }
   );
-  res.cookie('ps_session', token, cookieOptions());
+  res.cookie(COOKIE_NAME, token, { ...baseCookie(), maxAge: MAX_AGE_MS });
 }
 
 export function clearAuthCookie(res) {
-  res.clearCookie('ps_session', { httpOnly: true, secure: process.env.COOKIE_SECURE === 'true', sameSite: 'lax', path: '/' });
+  res.clearCookie(COOKIE_NAME, baseCookie());
 }
 
+/** Mengisi req.user. Tanpa cookie valid -> role 'public'. */
 export async function optionalAuth(req, _res, next) {
-  req.user = { id: null, role: 'public' };
-  const token = req.cookies?.ps_session;
+  req.user = { id: null, role: ROLES.PUBLIC };
+  const token = req.cookies?.[COOKIE_NAME];
   if (!token) return next();
+
   let payload;
   try {
-    payload = jwt.verify(token, process.env.JWT_SECRET, { issuer: 'pembinaan-statistik' });
+    payload = jwt.verify(token, env.jwtSecret, { issuer: ISSUER });
   } catch {
-    // An expired/invalid cookie is treated as anonymous for public routes.
     return next();
   }
+
   try {
-    // Read role and active status from the database on every request so role changes
-    // and account deactivation take effect immediately, not after token expiry.
-    const [rows] = await pool.execute('SELECT id, email, role, is_active FROM users WHERE id = ? LIMIT 1', [Number(payload.sub)]);
-    const user = rows[0];
-    if (user && user.is_active) req.user = { id: user.id, role: user.role, email: user.email };
+    // Role, instansi, dan status aktif selalu dibaca ulang dari database,
+    // supaya perubahan role/penonaktifan akun langsung berlaku.
+    const [rows] = await pool.query(`${SESSION_USER_SELECT} WHERE u.id = ? LIMIT 1`, [Number(payload.sub)]);
+    const u = rows[0];
+    if (u && u.is_active && Number(u.pwd_ts || 0) === Number(payload.pv || 0)) {
+      req.user = {
+        id: u.id,
+        name: u.name,
+        email: u.email,
+        role: u.role,
+        institution_id: u.institution_id,
+        institution_name: u.institution_name,
+        must_change_password: Boolean(u.must_change_password)
+      };
+    }
     return next();
-  } catch (err) { return next(err); }
-}
-
-export function requireAuth(req, res, next) {
-  if (!req.user || !['internal', 'admin'].includes(req.user.role)) {
-    return res.status(401).json({ error: 'Silakan login untuk mengakses fitur ini.' });
+  } catch (err) {
+    return next(err);
   }
-  next();
 }
 
-export function requireAdmin(req, res, next) {
-  if (req.user?.role !== 'admin') return res.status(403).json({ error: 'Akses hanya untuk admin.' });
-  next();
+/** Wajib login, tapi tetap boleh walau belum ganti password (untuk /me, ganti password, logout). */
+export function requireLoginAllowPending(req, _res, next) {
+  if (!isLoggedIn(req.user)) return next(unauthorized());
+  return next();
 }
 
-export function canReadVisibility(user, visibility) {
-  if (visibility === 'public') return true;
-  if (visibility === 'internal') return ['internal', 'admin'].includes(user?.role);
-  if (visibility === 'admin') return user?.role === 'admin';
-  return false;
+/** Wajib login dan sudah mengganti password sementara. */
+export function requireLogin(req, res, next) {
+  requireLoginAllowPending(req, res, (err) => {
+    if (err) return next(err);
+    if (req.user.must_change_password) {
+      return next(new HttpError(403, 'Anda wajib mengganti password terlebih dahulu.', 'PASSWORD_CHANGE_REQUIRED'));
+    }
+    return next();
+  });
 }
 
-export { cookieOptions };
+export function requireSuperAdmin(req, res, next) {
+  requireLogin(req, res, (err) => {
+    if (err) return next(err);
+    if (!isSuperAdmin(req.user)) return next(forbidden('Akses hanya untuk super admin.'));
+    return next();
+  });
+}

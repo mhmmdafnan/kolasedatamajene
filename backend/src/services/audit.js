@@ -1,13 +1,17 @@
-import { pool } from '../db.js';
+import { pool } from '../config/db.js';
 
-export async function audit(req, action, entityType, entityId = null, details = null) {
+/**
+ * Catat aktivitas penting ke activity_logs.
+ * userId bisa dioper manual (misal saat login, ketika req.user belum terisi).
+ */
+export async function audit(req, action, entityType, entityId = null, details = null, { userId } = {}) {
   try {
-    await pool.execute(
+    await pool.query(
       'INSERT INTO activity_logs (user_id, action, entity_type, entity_id, details, ip_address) VALUES (?, ?, ?, ?, ?, ?)',
-      [req.user?.id || null, action, entityType, entityId, details ? JSON.stringify(details) : null, req.ip]
+      [userId ?? req.user?.id ?? null, action, entityType, entityId, details ? JSON.stringify(details) : null, req.ip || null]
     );
   } catch (err) {
-    // Log failure should not leak sensitive details or break the main operation.
-    console.error('Audit log write failed:', err.message);
+    // Gagal mencatat log tidak boleh menggagalkan proses utama.
+    console.error('Gagal menulis audit log:', err.message);
   }
 }
