@@ -37,7 +37,7 @@ Parameter halaman: `?page=1&limit=20` (maksimal 100).
 **Kolom akses:** 🌐 publik · 🔑 login (internal & super admin) · 👑 super admin saja.
 Ubah/hapus rencana, realisasi, dan dokumen oleh pengguna internal hanya untuk data milik instansinya. Setiap item di respons punya `can_edit: true/false` untuk menampilkan/menyembunyikan tombol di frontend.
 
-**Upload file:** pakai `multipart/form-data` dengan field `file`. Format: PDF, JPG, PNG, WEBP, DOCX, PPTX, XLSX. Ukuran maksimal sesuai `MAX_UPLOAD_MB` (default 15 MB). Jenis file dicek dari isinya, bukan dari nama file.
+**Upload file:** pakai `multipart/form-data` dengan field `file`. Format: PDF, JPG, PNG, WEBP, DOCX, PPTX, XLSX. Ukuran maksimal sesuai `MAX_UPLOAD_MB` (default 5 MB). Jenis file dicek dari isinya, bukan dari nama file.
 
 **Tanggal** selalu `YYYY-MM-DD`.
 
@@ -215,3 +215,17 @@ await fetch(`${API}/documents`, { method: 'POST', body: form, credentials: 'incl
 ## Health check
 
 `GET /health` → `{ "ok": true }` jika server dan database jalan.
+
+## Statistik penggunaan
+
+Hanya angka rekap per hari yang disimpan (tabel `stat_page_views` dan `stat_downloads`): tanpa IP, nama, atau identitas pengunjung. Setiap kali dokumen, dasar hukum, atau file SK dibuka/diunduh, hitungannya bertambah otomatis.
+
+| Method | Endpoint | Akses | Keterangan |
+|---|---|---|---|
+| POST | `/stats/visit` | publik | Body `{ page, new_visitor }`. `page` harus id menu yang dikenal; permintaan dari bot diabaikan. Dibatasi 300 per 15 menit per IP. Balasan 204. |
+| GET | `/stats/public` | publik | `total_views`, `month_views`, `month_visitors`, `total_downloads`, `tracking_since`. |
+| GET | `/stats/institution?year=&institution_id=` | login | Internal: hanya instansinya sendiri (instansi lain → 403). Super admin boleh memilih `institution_id`. |
+| GET | `/stats/overview?year=` | super admin | Tren bulanan, halaman & dokumen terpopuler, keaktifan per instansi. |
+| GET | `/stats/export?year=` | super admin | File Excel (.xlsx) berisi 5 sheet laporan. |
+
+Kelengkapan dokumen = realisasi terpublikasi yang punya undangan, materi, dokumentasi, notula, dan laporan.

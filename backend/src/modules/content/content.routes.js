@@ -10,7 +10,7 @@ const router = Router();
 // GET /api/content/general  (publik)
 router.get('/general', asyncHandler(async (_req, res) => {
   const [rows] = await pool.query('SELECT title, body, updated_at FROM general_content WHERE id = 1');
-  res.json({ data: rows[0] || { title: 'Pembinaan Statistik', body: '', updated_at: null } });
+  res.json({ data: rows[0] || { title: 'Sosialisasi Statistik', body: '', updated_at: null } });
 }));
 
 // PUT /api/content/general  (super admin)

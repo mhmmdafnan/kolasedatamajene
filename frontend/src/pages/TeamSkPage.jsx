@@ -117,7 +117,7 @@ export default function TeamSkPage() {
       <PageTitle
         kicker="INFORMASI INTERNAL"
         title="Informasi Tim & SK"
-        desc="Tim pembinaan statistik dan surat keputusan penetapannya. Hanya untuk pengguna yang login."
+        desc="Tim sosialisasi statistik dan surat keputusan penetapannya. Hanya untuk pengguna yang login."
         actions={isSuperAdmin && (
           <button className="btn btn-primary btn-small" onClick={() => setEditing({})}>
             <Plus size={15} /> Tambah SK
@@ -133,7 +133,7 @@ export default function TeamSkPage() {
           </div>
         ) : (
           <div className="panel empty-full">
-            <Empty icon={Users} title="Belum ada SK tim" desc={isSuperAdmin ? "Klik “Tambah SK” untuk mencatat SK tim pembinaan." : "SK tim belum diinput oleh super admin."} />
+            <Empty icon={Users} title="Belum ada SK tim" desc={isSuperAdmin ? "Klik “Tambah SK” untuk mencatat SK tim sosialisasi." : "SK tim belum diinput oleh super admin."} />
           </div>
         )}
       </AsyncContent>

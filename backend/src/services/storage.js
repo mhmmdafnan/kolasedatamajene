@@ -43,6 +43,53 @@ export function detectFileType(buffer, originalName = '') {
   return null;
 }
 
+// Ekstensi yang bisa dieksekusi/berisi skrip. Ditolak walau tersembunyi di tengah nama
+// (contoh "laporan.php.pdf" atau "undangan.pdf.exe"), untuk mencegah salah eksekusi
+// jika file suatu saat dipindah ke server/folder lain.
+const DANGEROUS_EXTENSIONS = new Set([
+  'exe', 'msi', 'bat', 'cmd', 'com', 'scr', 'pif', 'cpl', 'dll', 'sys', 'lnk', 'hta', 'reg',
+  'js', 'mjs', 'jse', 'vbs', 'vbe', 'wsf', 'wsh', 'ps1', 'psm1', 'sh', 'bash', 'py', 'pl', 'rb',
+  'php', 'php3', 'php4', 'php5', 'phtml', 'phar', 'asp', 'aspx', 'jsp', 'cgi',
+  'html', 'htm', 'xhtml', 'shtml', 'svg', 'xml', 'swf', 'jar', 'apk', 'app', 'iso', 'img',
+  'docm', 'dotm', 'xlsm', 'xltm', 'xlam', 'pptm', 'potm', 'ppsm'
+]);
+
+/** Pola konten aktif. Aturan yang sama dipakai di frontend (utils/fileValidation.js). */
+const ACTIVE_CONTENT = {
+  // /JS hanya jika diikuti pemisah, supaya nama font seperti "/JSABCD+Arial" tidak ikut tertolak.
+  pdf: /\/(?:JavaScript|JS(?=[\s(<[/])|Launch|EmbeddedFile|RichMedia|XFA)/,
+  office: /vbaProject\.bin|vbaData\.xml|activeX|oleObject/,
+  // Gambar "polyglot": gambar valid yang disisipi skrip/HTML.
+  image: /<\?php|<script|<html|<iframe|<svg/i
+};
+
+export function checkFileName(name) {
+  const raw = String(name || '');
+  if (!raw.trim() || raw.length > 200) return 'Nama file tidak valid atau terlalu panjang (maksimal 200 karakter).';
+  // eslint-disable-next-line no-control-regex
+  if (/[\u0000-\u001f\u007f<>:"/\\|?*]/.test(raw) || raw.startsWith('.')) return 'Nama file mengandung karakter yang tidak diizinkan.';
+  const parts = raw.toLowerCase().split('.');
+  if (parts.slice(1).some((p) => DANGEROUS_EXTENSIONS.has(p.trim()))) {
+    return 'Nama file mengandung ekstensi berbahaya. File ditolak.';
+  }
+  return null;
+}
+
+/** Mengembalikan pesan error jika file berisi konten aktif, atau null jika aman. */
+export function findActiveContent(buffer, type) {
+  const text = buffer.toString('latin1');
+  if (type.ext === 'pdf' && ACTIVE_CONTENT.pdf.test(text)) {
+    return 'PDF berisi JavaScript, aksi otomatis, atau file tersisip sehingga ditolak. Simpan ulang sebagai PDF biasa lalu unggah lagi.';
+  }
+  if (OOXML[type.ext] && ACTIVE_CONTENT.office.test(text)) {
+    return 'Dokumen Office berisi makro atau objek tersisip sehingga ditolak. Simpan ulang tanpa makro lalu unggah lagi.';
+  }
+  if (type.mime.startsWith('image/') && ACTIVE_CONTENT.image.test(text)) {
+    return 'Gambar berisi kode tersembunyi sehingga ditolak.';
+  }
+  return null;
+}
+
 function cleanOriginalName(name) {
   // eslint-disable-next-line no-control-regex
   const base = path.basename(String(name || 'file')).replace(/[\u0000-\u001f\u007f"\\]/g, '_').trim();
@@ -55,8 +102,15 @@ export async function saveUpload(file, { required = true } = {}) {
     if (required) throw badRequest(`File wajib diunggah. Format yang diizinkan: ${ALLOWED_FORMATS_TEXT}.`, 'FILE_REQUIRED');
     return null;
   }
+  if (!file.size) throw badRequest('File kosong (0 byte).', 'FILE_EMPTY');
+  const nameError = checkFileName(file.originalname);
+  if (nameError) throw badRequest(nameError, 'FILE_NAME');
+
   const type = detectFileType(file.buffer, file.originalname);
   if (!type) throw badRequest(`Format file tidak didukung. Gunakan ${ALLOWED_FORMATS_TEXT}.`, 'FILE_TYPE');
+
+  const activeContent = findActiveContent(file.buffer, type);
+  if (activeContent) throw badRequest(activeContent, 'FILE_ACTIVE_CONTENT');
 
   const storedName = `${crypto.randomUUID()}.${type.ext}`;
   await fs.promises.writeFile(path.join(STORAGE_DIR, storedName), file.buffer, { flag: 'wx' });
@@ -98,6 +152,8 @@ export function sendStoredFile(res, { storedName, originalName, mime }, { inline
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Content-Type', mime);
   res.setHeader('Cache-Control', 'private, no-store');
+  // Jika file dibuka langsung di browser, jalankan dalam sandbox (tanpa skrip).
+  res.setHeader('Content-Security-Policy', "sandbox; default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; object-src 'self'");
   res.setHeader('Content-Disposition', `${canInline ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(originalName)}`);
   res.sendFile(filePath);
 }

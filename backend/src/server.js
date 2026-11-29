@@ -6,7 +6,7 @@ assertEnv();
 
 const app = createApp();
 const server = app.listen(env.port, () => {
-  console.log(`Pembinaan Statistik API berjalan di http://localhost:${env.port}`);
+  console.log(`Sosialisasi Statistik API berjalan di http://localhost:${env.port}`);
 });
 
 async function shutdown() {

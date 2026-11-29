@@ -41,7 +41,7 @@ export default function GeneralPage() {
       <PageTitle
         kicker="TENTANG PORTAL"
         title={content?.title || "Penjelasan Umum"}
-        desc="Informasi mengenai tujuan dan ruang lingkup pembinaan statistik."
+        desc="Informasi mengenai tujuan dan ruang lingkup sosialisasi statistik."
         actions={isSuperAdmin && !editing && content && (
           <button className="btn btn-outline btn-small" onClick={() => setEditing(true)}>
             <Pencil size={14} /> Ubah

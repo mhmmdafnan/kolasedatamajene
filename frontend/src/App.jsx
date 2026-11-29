@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV_ITEMS, canAccess } from "./constants/navigation";
 import { useAuth } from "./context/AuthContext";
 import { useToast } from "./context/ToastContext";
@@ -17,7 +17,9 @@ import LegalBasesPage from "./pages/LegalBasesPage";
 import PlansPage from "./pages/PlansPage";
 import RealisationsPage from "./pages/RealisationsPage";
 import TeamSkPage from "./pages/TeamSkPage";
+import StatsPage from "./pages/StatsPage";
 import UsersPage from "./pages/UsersPage";
+import { trackVisit } from "./utils/trackVisit";
 
 const PAGES = {
   dashboard: DashboardPage,
@@ -29,6 +31,7 @@ const PAGES = {
   users: UsersPage,
   institutions: InstitutionsPage,
   "activity-logs": ActivityLogsPage,
+  stats: StatsPage,
   "change-password": ChangePasswordPage,
 };
 
@@ -42,6 +45,15 @@ export default function App() {
   const navItem = NAV_ITEMS.find((n) => n.id === route) || NAV_ITEMS[0];
   const Page = PAGES[navItem.id];
   const mustChangePassword = auth.isLoggedIn && auth.user.must_change_password;
+  const canView = auth.ready && !mustChangePassword && canAccess(navItem, auth);
+
+  // Catat kunjungan halaman (angka rekap saja) setiap pindah menu.
+  const lastTracked = useRef(null);
+  useEffect(() => {
+    if (!canView || lastTracked.current === navItem.id) return;
+    lastTracked.current = navItem.id;
+    trackVisit(navItem.id);
+  }, [canView, navItem.id]);
 
   function go(id) {
     navigate(id);

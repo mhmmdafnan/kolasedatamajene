@@ -40,7 +40,7 @@ export default function InstitutionsPage() {
       <PageTitle
         kicker="ADMINISTRASI"
         title="Instansi"
-        desc="Daftar BPS dan OPD yang dipakai untuk akun pengguna dan sasaran pembinaan."
+        desc="Daftar BPS dan OPD yang dipakai untuk akun pengguna dan sasaran sosialisasi."
         actions={(
           <button className="btn btn-primary btn-small" onClick={() => setEditing({})}>
             <Plus size={15} /> Tambah instansi

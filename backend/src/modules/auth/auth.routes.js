@@ -1,15 +1,7 @@
 import { Router } from 'express';
-import rateLimit from 'express-rate-limit';
 import { requireLoginAllowPending } from '../../middleware/auth.js';
+import { createLimiter as limiter } from '../../middleware/rateLimit.js';
 import * as controller from './auth.controller.js';
-
-const limiter = (limit, message) => rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit,
-  standardHeaders: 'draft-7',
-  legacyHeaders: false,
-  message: { error: message, code: 'RATE_LIMITED' }
-});
 
 const router = Router();
 

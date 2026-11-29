@@ -66,7 +66,7 @@ export default function RealisationsPage() {
     <>
       <PageTitle
         kicker="PELAKSANAAN"
-        title="Realisasi Pembinaan"
+        title="Realisasi Sosialisasi"
         desc="Informasi pelaksanaan kegiatan beserta undangan, materi, dokumentasi, notula, dan laporan."
         actions={isLoggedIn && (
           <button className="btn btn-primary btn-small" onClick={() => setEditing({})}>

@@ -1,4 +1,5 @@
 import { asyncHandler } from '../../utils/asyncHandler.js';
+import { recordDownload } from '../stats/stats.service.js';
 import { badRequest, notFound } from '../../utils/httpError.js';
 import { jsonField } from '../../utils/body.js';
 import * as v from '../../utils/validate.js';
@@ -101,5 +102,6 @@ export const downloadFile = asyncHandler(async (req, res) => {
   const sk = await getOr404(v.id(req.params.id));
   if (!sk.file_stored_name) throw notFound('SK ini belum memiliki file.');
   await audit(req, 'download', 'team_sk', sk.id);
+  recordDownload('team_sk', sk.id);
   sendStoredFile(res, { storedName: sk.file_stored_name, originalName: sk.file_original_name, mime: sk.file_mime }, { inline: v.bool(req.query.inline) });
 });

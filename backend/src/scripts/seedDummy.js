@@ -114,18 +114,18 @@ const USERS = [
 
 const LEGAL_BASES = [
   ['Undang-Undang tentang Statistik', 'UU Nomor 16', 1997, 'Landasan utama penyelenggaraan statistik di Indonesia, termasuk statistik sektoral oleh instansi pemerintah.', 'public', true],
-  ['Peraturan Pemerintah tentang Penyelenggaraan Statistik', 'PP Nomor 51', 1999, 'Aturan pelaksana UU Statistik, termasuk peran BPS dalam pembinaan statistik sektoral.', 'public', true],
+  ['Peraturan Pemerintah tentang Penyelenggaraan Statistik', 'PP Nomor 51', 1999, 'Aturan pelaksana UU Statistik, termasuk peran BPS dalam sosialisasi statistik sektoral.', 'public', true],
   ['Peraturan Presiden tentang Satu Data Indonesia', 'Perpres Nomor 39', 2019, 'Tata kelola data pemerintah: standar data, metadata, interoperabilitas, dan kode referensi.', 'public', true],
   ['Peraturan Presiden tentang Sistem Pemerintahan Berbasis Elektronik', 'Perpres Nomor 95', 2018, 'Contoh data dummy: dasar hukum terkait yang ditandai internal.', 'internal', true],
   ['Contoh peraturan yang sudah tidak berlaku', 'DUMMY Nomor 1', 2010, 'Data dummy untuk menguji status nonaktif.', 'public', false]
 ];
 
-const GENERAL_BODY = `Pembinaan statistik sektoral adalah upaya BPS bersama perangkat daerah untuk meningkatkan kualitas data yang dihasilkan instansi pemerintah.
+const GENERAL_BODY = `Sosialisasi statistik sektoral adalah upaya BPS bersama perangkat daerah untuk meningkatkan kualitas data yang dihasilkan instansi pemerintah.
 
 Portal ini memuat:
-- Rencana pembinaan setiap tahun beserta instansi sasarannya.
-- Realisasi kegiatan pembinaan, lengkap dengan undangan, materi, dokumentasi, notula, dan laporan.
-- Informasi tim pembinaan dan dasar hukum yang berlaku.
+- Rencana sosialisasi setiap tahun beserta instansi sasarannya.
+- Realisasi kegiatan sosialisasi, lengkap dengan undangan, materi, dokumentasi, notula, dan laporan.
+- Informasi tim sosialisasi dan dasar hukum yang berlaku.
 
 (Teks ini adalah data dummy untuk uji coba. Super admin dapat mengubahnya lewat menu Penjelasan Umum.)`;
 
@@ -163,7 +163,7 @@ async function main() {
   const owner = (short) => [inst[short], userIds[short] ?? adminId];
 
   // 3. Penjelasan umum
-  await pool.query('UPDATE general_content SET title = ?, body = ?, updated_by = ? WHERE id = 1', ['Pembinaan Statistik Sektoral Kabupaten Majene', GENERAL_BODY, adminId]);
+  await pool.query('UPDATE general_content SET title = ?, body = ?, updated_by = ? WHERE id = 1', ['Sosialisasi Statistik Sektoral Kabupaten Majene', GENERAL_BODY, adminId]);
 
   // 4. Dasar hukum
   for (const [title, number, year, desc, visibility, active] of LEGAL_BASES) {
@@ -179,8 +179,8 @@ async function main() {
 
   // 5. SK Tim + anggota
   const skList = [
-    ['B-001/76050/KP.300/2025', 'Tim Pembinaan Statistik Sektoral Kabupaten Majene Tahun 2025', '2025-01-06', '2025-01-01', '2025-12-31'],
-    ['B-012/76050/KP.300/2026', 'Tim Pembinaan Statistik Sektoral Kabupaten Majene Tahun 2026', '2026-01-05', '2026-01-01', '2026-12-31']
+    ['B-001/76050/KP.300/2025', 'Tim Sosialisasi Statistik Sektoral Kabupaten Majene Tahun 2025', '2025-01-06', '2025-01-01', '2025-12-31'],
+    ['B-012/76050/KP.300/2026', 'Tim Sosialisasi Statistik Sektoral Kabupaten Majene Tahun 2026', '2026-01-05', '2026-01-01', '2026-12-31']
   ];
   const members = [
     ['Dr. Ahmad Yani, S.ST., M.Si.', '197501011999031001', 'Pengarah', 'BPS Majene'],
@@ -207,18 +207,18 @@ async function main() {
   // 6. Rencana
   // [tahun, judul, sasaran, tanggal, status, visibilitas, pemilik]
   const plans = [
-    [2025, 'Pembinaan metadata statistik sektoral', 'Diskominfo', '2025-03-12', 'completed', 'public', 'BPS Majene'],
+    [2025, 'Sosialisasi metadata statistik sektoral', 'Diskominfo', '2025-03-12', 'completed', 'public', 'BPS Majene'],
     [2025, 'Pendampingan rekomendasi kegiatan statistik', 'Dinkes', '2025-05-20', 'completed', 'public', 'BPS Majene'],
     [2025, 'Evaluasi penyelenggaraan statistik sektoral (EPSS)', 'Bappeda', '2025-09-08', 'completed', 'public', 'BPS Majene'],
     [2025, 'Pelatihan pengolahan data pendidikan', 'Disdikbud', '2025-10-15', 'cancelled', 'public', 'BPS Majene'],
     [2026, 'Sosialisasi Satu Data Indonesia tingkat kabupaten', 'Diskominfo', '2026-02-10', 'completed', 'public', 'Diskominfo'],
-    [2026, 'Pembinaan standar data kesehatan', 'Dinkes', '2026-03-18', 'completed', 'public', 'Dinkes'],
-    [2026, 'Pembinaan penyusunan daftar data prioritas', 'Bappeda', '2026-05-06', 'completed', 'public', 'BPS Majene'],
+    [2026, 'Sosialisasi standar data kesehatan', 'Dinkes', '2026-03-18', 'completed', 'public', 'Dinkes'],
+    [2026, 'Sosialisasi penyusunan daftar data prioritas', 'Bappeda', '2026-05-06', 'completed', 'public', 'BPS Majene'],
     [2026, 'Bimtek metadata kegiatan statistik pertanian', 'Distan', '2026-07-22', 'completed', 'public', 'BPS Majene'],
     [2026, 'Pendampingan data kependudukan untuk perencanaan', 'Disdukcapil', '2026-09-15', 'planned', 'public', 'BPS Majene'],
-    [2026, 'Pembinaan statistik sektoral bidang sosial', 'Dinsos', '2026-12-08', 'planned', 'public', 'BPS Majene'],
+    [2026, 'Sosialisasi statistik sektoral bidang sosial', 'Dinsos', '2026-12-08', 'planned', 'public', 'BPS Majene'],
     [2026, 'Rapat koordinasi internal forum satu data', 'Diskominfo', '2026-12-17', 'planned', 'internal', 'Diskominfo'],
-    [2027, 'Rancangan awal pembinaan tahun 2027', 'Bappeda', null, 'draft', 'public', 'BPS Majene']
+    [2027, 'Rancangan awal sosialisasi tahun 2027', 'Bappeda', null, 'draft', 'public', 'BPS Majene']
   ];
   const planIds = [];
   for (const [year, title, target, date, status, visibility, ownerShort] of plans) {
@@ -236,16 +236,16 @@ async function main() {
   // 7. Realisasi + dokumen
   // [index rencana | null, judul, sasaran, tanggal, lokasi, status, visibilitas, pemilik]
   const realisations = [
-    [0, 'Pembinaan metadata statistik sektoral Diskominfo', 'Diskominfo', '2025-03-12', 'Aula Diskominfo Majene', 'published', 'public', 'BPS Majene'],
+    [0, 'Sosialisasi metadata statistik sektoral Diskominfo', 'Diskominfo', '2025-03-12', 'Aula Diskominfo Majene', 'published', 'public', 'BPS Majene'],
     [1, 'Pendampingan rekomendasi statistik Dinkes', 'Dinkes', '2025-05-21', 'Ruang rapat Dinkes', 'published', 'public', 'BPS Majene'],
     [2, 'EPSS Bappeda Kabupaten Majene', 'Bappeda', '2025-09-09', 'Kantor Bappeda', 'published', 'public', 'BPS Majene'],
     [4, 'Sosialisasi Satu Data Indonesia', 'Diskominfo', '2026-02-10', 'Ruang Pola Kantor Bupati', 'published', 'public', 'Diskominfo'],
-    [5, 'Pembinaan standar data kesehatan', 'Dinkes', '2026-03-19', 'Aula Dinkes', 'published', 'public', 'Dinkes'],
+    [5, 'Sosialisasi standar data kesehatan', 'Dinkes', '2026-03-19', 'Aula Dinkes', 'published', 'public', 'Dinkes'],
     [6, 'Penyusunan daftar data prioritas 2026', 'Bappeda', '2026-05-07', 'Kantor BPS Majene', 'published', 'public', 'BPS Majene'],
     [7, 'Bimtek metadata statistik pertanian', 'Distan', '2026-07-23', 'Balai Penyuluhan Pertanian', 'published', 'internal', 'BPS Majene'],
     [null, 'Konsultasi data stunting (insidental)', 'Dinkes', '2026-08-14', 'Kantor BPS Majene', 'published', 'public', 'BPS Majene'],
     [null, 'Kunjungan koordinasi data pendidikan (insidental)', 'Disdikbud', '2026-10-02', 'Kantor Disdikbud', 'published', 'public', 'BPS Majene'],
-    [null, 'Draf laporan pembinaan November', 'Dinsos', '2026-11-20', 'Kantor Dinsos', 'draft', 'public', 'BPS Majene']
+    [null, 'Draf laporan sosialisasi November', 'Dinsos', '2026-11-20', 'Kantor Dinsos', 'draft', 'public', 'BPS Majene']
   ];
   const docTypes = [
     ['invitation', 'Undangan', 'public'],
@@ -262,7 +262,7 @@ async function main() {
       `INSERT INTO realisations (plan_id, title, target_institution_id, actual_date, location, description, results, is_incidental, status, visibility, owner_institution_id, created_by, updated_by)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [planIdx === null ? null : planIds[planIdx], title, inst[target], date, location,
-        `Kegiatan dihadiri perwakilan ${target} dan tim pembinaan BPS Kabupaten Majene.\nPembahasan meliputi standar data dan metadata.`,
+        `Kegiatan dihadiri perwakilan ${target} dan tim sosialisasi BPS Kabupaten Majene.\nPembahasan meliputi standar data dan metadata.`,
         'Disepakati tindak lanjut pengisian metadata dan jadwal pendampingan berikutnya.',
         planIdx === null, status, visibility, ownerInst, createdBy, createdBy]
     );

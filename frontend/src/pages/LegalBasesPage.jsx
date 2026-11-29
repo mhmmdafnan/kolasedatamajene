@@ -47,7 +47,7 @@ export default function LegalBasesPage() {
       <PageTitle
         kicker="REGULASI"
         title="Dasar Hukum"
-        desc="Peraturan yang menjadi landasan penyelenggaraan dan pembinaan statistik."
+        desc="Peraturan yang menjadi landasan penyelenggaraan dan sosialisasi statistik."
         actions={isSuperAdmin && (
           <button className="btn btn-primary btn-small" onClick={() => setEditing({})}>
             <Plus size={15} /> Tambah dasar hukum

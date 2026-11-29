@@ -2,6 +2,7 @@ import { useState } from "react";
 import { LogIn, ShieldCheck } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import Modal from "../ui/Modal";
+import PasswordInput from "../ui/PasswordInput";
 
 export default function LoginModal({ onClose, onSuccess }) {
   const { login } = useAuth();
@@ -43,8 +44,7 @@ export default function LoginModal({ onClose, onSuccess }) {
         </label>
         <label>
           Password
-          <input
-            type="password"
+          <PasswordInput
             autoComplete="current-password"
             value={form.password}
             onChange={(e) => setForm({ ...form, password: e.target.value })}

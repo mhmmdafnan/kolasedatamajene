@@ -1,4 +1,5 @@
 import { asyncHandler } from '../../utils/asyncHandler.js';
+import { recordDownload } from '../stats/stats.service.js';
 import { notFound } from '../../utils/httpError.js';
 import { VISIBILITIES } from '../../utils/permissions.js';
 import * as v from '../../utils/validate.js';
@@ -81,5 +82,6 @@ export const remove = asyncHandler(async (req, res) => {
 export const downloadFile = asyncHandler(async (req, res) => {
   const lb = await getOr404(req.user, v.id(req.params.id));
   if (!lb.file_stored_name) throw notFound('Dasar hukum ini belum memiliki file.');
+  recordDownload('legal_basis', lb.id);
   sendStoredFile(res, { storedName: lb.file_stored_name, originalName: lb.file_original_name, mime: lb.file_mime }, { inline: v.bool(req.query.inline) });
 });

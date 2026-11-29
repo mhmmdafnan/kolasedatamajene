@@ -491,3 +491,152 @@ a.icon-button {
     flex-direction: column;
   }
 }
+
+/* Input password dengan tombol tampilkan/sembunyikan */
+.password-field {
+  position: relative;
+  display: block;
+}
+.password-field input {
+  padding-right: 40px;
+}
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.password-toggle:hover {
+  color: var(--blue);
+  background: #2878b50f;
+}
+.password-toggle:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+/* ---------- Statistik penggunaan ---------- */
+.stats-note {
+  margin: -4px 0 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.page-actions .year-tag {
+  margin: 0;
+}
+.metric-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+.metric-tabs button {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #53677a;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.metric-tabs button:hover {
+  border-color: #b9cfe2;
+}
+.metric-tabs button.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.rank-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--muted);
+}
+th.num,
+td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+}
+.progress-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: #edf2f7;
+  overflow: hidden;
+}
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.progress-fill.good { background: var(--green); }
+.progress-fill.mid { background: #c98a24; }
+.progress-fill.low { background: #c0504d; }
+.progress-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+  min-width: 34px;
+  text-align: right;
+}
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.todo-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.usage-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 4px;
+}
+.usage-strip div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 12px;
+  color: #53677a;
+}
+.usage-strip svg {
+  color: var(--blue);
+  flex-shrink: 0;
+}
+.usage-strip strong {
+  font-size: 15px;
+  color: var(--navy);
+}
+@media (max-width: 640px) {
+  .usage-strip {
+    grid-template-columns: 1fr;
+  }
+}

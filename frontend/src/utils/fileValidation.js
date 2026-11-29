@@ -6,7 +6,7 @@
  * dilakukan di backend (backend/src/services/storage.js).
  */
 
-export const MAX_UPLOAD_MB = Number(import.meta.env?.VITE_MAX_UPLOAD_MB || 15);
+export const MAX_UPLOAD_MB = Number(import.meta.env?.VITE_MAX_UPLOAD_MB || 5);
 
 const OFFICE = {
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",

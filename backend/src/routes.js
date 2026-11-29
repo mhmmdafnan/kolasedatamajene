@@ -9,6 +9,7 @@ import legalBasisRoutes from './modules/legal-bases/legalBases.routes.js';
 import planRoutes from './modules/plans/plans.routes.js';
 import realisationRoutes from './modules/realisations/realisations.routes.js';
 import documentRoutes from './modules/documents/documents.routes.js';
+import statsRoutes from './modules/stats/stats.routes.js';
 import activityLogRoutes from './modules/activity-logs/activityLogs.routes.js';
 
 const router = Router();
@@ -24,5 +25,6 @@ router.use('/plans', planRoutes);
 router.use('/realisations', realisationRoutes);
 router.use('/documents', documentRoutes);
 router.use('/activity-logs', activityLogRoutes);
+router.use('/stats', statsRoutes);
 
 export default router;

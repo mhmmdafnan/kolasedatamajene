@@ -51,8 +51,8 @@ export default function PlansPage() {
     <>
       <PageTitle
         kicker="PERENCANAAN"
-        title="Rencana Pembinaan"
-        desc="Daftar rencana kegiatan pembinaan statistik."
+        title="Rencana Sosialisasi"
+        desc="Daftar rencana kegiatan sosialisasi statistik."
         actions={isLoggedIn && (
           <button className="btn btn-primary btn-small" onClick={() => setEditing({})}>
             <Plus size={15} /> Tambah rencana

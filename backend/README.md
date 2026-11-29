@@ -75,7 +75,7 @@ DB_NAME=pembinaan_statistik
 JWT_SECRET=
 
 COOKIE_SECURE=false
-MAX_UPLOAD_MB=15
+MAX_UPLOAD_MB=5
 ```
 Lalu:
 ```bash
@@ -111,6 +111,13 @@ Script ini mengisi 7 OPD, 6 akun uji, 5 dasar hukum, 2 SK tim, 12 rencana, dan 1
 | superadmin.uji@contoh.test | super admin | |
 
 Untuk mengulang dari nol: jalankan `reset-dev.sql`, import `schema.sql`, `npm run create-admin`, lalu `npm run seed:dummy`. File lama di `backend/storage/private` boleh dihapus manual. **Jangan dijalankan di server produksi** (script menolak jalan jika `NODE_ENV=production`).
+
+## Migrasi database
+Kalau database sudah terisi dan ada perubahan struktur, jangan import ulang `schema.sql`. Jalankan file di folder `migrations/` (sekali saja, sebagai root), misalnya:
+```bash
+mariadb NAMA_DB < migrations/2026-11-29-statistik.sql
+```
+Database baru yang dibuat dari `schema.sql` sudah berisi semua tabel, jadi tidak perlu migrasi.
 
 ## Alur akun
 1. Super admin login, tambahkan daftar instansi (BPS dan OPD).

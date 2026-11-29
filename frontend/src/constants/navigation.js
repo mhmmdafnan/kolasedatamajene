@@ -1,4 +1,5 @@
 import {
+  BarChart3,
   BookOpen,
   Building2,
   CalendarDays,
@@ -20,10 +21,11 @@ import {
 export const NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, access: "public" },
   { id: "general", label: "Penjelasan Umum", icon: BookOpen, access: "public" },
-  { id: "plans", label: "Rencana Pembinaan", icon: CalendarDays, access: "public" },
-  { id: "realisations", label: "Realisasi Pembinaan", icon: ClipboardList, access: "public" },
+  { id: "plans", label: "Rencana Sosialisasi", icon: CalendarDays, access: "public" },
+  { id: "realisations", label: "Realisasi Sosialisasi", icon: ClipboardList, access: "public" },
   { id: "legal-bases", label: "Dasar Hukum", icon: FileText, access: "public" },
   { id: "team", label: "Informasi Tim & SK", icon: Users, access: "login" },
+  { id: "stats", label: "Statistik Penggunaan", icon: BarChart3, access: "login" },
   { id: "users", label: "Pengguna", icon: UserCog, access: "super", group: "admin" },
   { id: "institutions", label: "Instansi", icon: Building2, access: "super", group: "admin" },
   { id: "activity-logs", label: "Log Aktivitas", icon: History, access: "super", group: "admin" },

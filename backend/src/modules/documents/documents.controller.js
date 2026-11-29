@@ -5,6 +5,7 @@ import * as v from '../../utils/validate.js';
 import { audit } from '../../services/audit.js';
 import { removeStored, saveUpload, sendStoredFile } from '../../services/storage.js';
 import { findVisible as findRealisation } from '../realisations/realisations.service.js';
+import { recordDownload } from '../stats/stats.service.js';
 import * as service from './documents.service.js';
 
 const toDocument = (user, d) => {
@@ -65,6 +66,7 @@ export const update = asyncHandler(async (req, res) => {
 export const download = asyncHandler(async (req, res) => {
   const doc = await getOr404(req.user, v.id(req.params.id));
   if (doc.visibility !== 'public') await audit(req, 'download', 'document', doc.id);
+  recordDownload('document', doc.id);
   sendStoredFile(res, { storedName: doc.stored_name, originalName: doc.original_name, mime: doc.mime_type }, { inline: v.bool(req.query.inline) });
 });
 

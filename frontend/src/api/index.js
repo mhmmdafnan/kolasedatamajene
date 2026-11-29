@@ -57,3 +57,11 @@ export const documentsApi = {
 export const activityLogsApi = {
   list: (query) => http.get("/activity-logs", query),
 };
+
+export const statsApi = {
+  visit: (page, new_visitor) => http.post("/stats/visit", { page, new_visitor }),
+  publicSummary: () => http.get("/stats/public"),
+  institution: (query) => http.get("/stats/institution", query),
+  overview: (year) => http.get("/stats/overview", { year }),
+  exportXlsx: (year) => downloadFile(`/stats/export?year=${year}`, `statistik-penggunaan-${year}.xlsx`),
+};

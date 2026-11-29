@@ -50,7 +50,7 @@ export default function TeamSkForm({ initial, institutions, onSubmit, onCancel }
       <div className="form-grid">
         <TextInput label="Nomor SK" value={form.document_number} onChange={set("document_number")} required maxLength={150} placeholder="Contoh: 12/BPS/7605/2026" />
         <TextInput label="Tanggal SK" type="date" value={form.sk_date} onChange={set("sk_date")} />
-        <TextInput label="Judul SK" span value={form.title} onChange={set("title")} required maxLength={255} placeholder="Tim Pembinaan Statistik Sektoral" />
+        <TextInput label="Judul SK" span value={form.title} onChange={set("title")} required maxLength={255} placeholder="Tim Sosialisasi Statistik Sektoral" />
         <TextInput label="Berlaku mulai" type="date" value={form.valid_from} onChange={set("valid_from")} />
         <TextInput label="Berlaku sampai" type="date" value={form.valid_until} onChange={set("valid_until")} min={form.valid_from || undefined} />
         <FileInput label="File SK (opsional)" onChange={setFile} currentName={initial?.file_original_name} />

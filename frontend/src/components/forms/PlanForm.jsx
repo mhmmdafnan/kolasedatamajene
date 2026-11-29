@@ -38,15 +38,15 @@ export default function PlanForm({ initial, institutions, onSubmit, onCancel }) 
   return (
     <form onSubmit={handleSubmit}>
       <div className="form-grid">
-        <TextInput label="Nama kegiatan" span value={form.title} onChange={set("title")} required maxLength={255} placeholder="Contoh: Pembinaan Statistik Sektoral" />
+        <TextInput label="Nama kegiatan" span value={form.title} onChange={set("title")} required maxLength={255} placeholder="Contoh: Sosialisasi Statistik Sektoral" />
         <Select label="Instansi sasaran" value={form.target_institution_id} onChange={set("target_institution_id")} options={institutionOptions(institutions)} placeholder="— Pilih instansi —" />
         <TextInput label="Penanggung jawab" value={form.responsible_person} onChange={set("responsible_person")} maxLength={150} placeholder="Nama penanggung jawab" />
         <TextInput label="Tahun" type="number" min="2000" max="2200" value={form.year} onChange={set("year")} required />
         <TextInput label="Tanggal rencana" type="date" value={form.planned_date} onChange={set("planned_date")} />
         <Select label="Status" value={form.status} onChange={set("status")} options={PLAN_STATUS_OPTIONS} />
         <Select label="Visibilitas" value={form.visibility} onChange={set("visibility")} options={VISIBILITY_OPTIONS} />
-        <TextArea label="Tujuan" rows={2} value={form.objective} onChange={set("objective")} maxLength={10000} placeholder="Tujuan pembinaan" />
-        <TextArea label="Topik/materi" rows={2} value={form.topic} onChange={set("topic")} maxLength={10000} placeholder="Topik utama pembinaan" />
+        <TextArea label="Tujuan" rows={2} value={form.objective} onChange={set("objective")} maxLength={10000} placeholder="Tujuan sosialisasi" />
+        <TextArea label="Topik/materi" rows={2} value={form.topic} onChange={set("topic")} maxLength={10000} placeholder="Topik utama sosialisasi" />
       </div>
       <FormActions note="Status draf tidak tampil untuk publik." submitting={submitting} submitLabel="Simpan rencana" onCancel={onCancel} />
     </form>

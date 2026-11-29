@@ -52,7 +52,7 @@ export default function RealisationForm({ initial, plans, institutions, onSubmit
         <TextInput label="Tanggal pelaksanaan" type="date" value={form.actual_date} onChange={set("actual_date")} required={form.status === "published"} />
         <TextInput label="Lokasi" span value={form.location} onChange={set("location")} maxLength={255} placeholder="Lokasi kegiatan" />
         <TextArea label="Uraian pelaksanaan" rows={2} value={form.description} onChange={set("description")} maxLength={20000} placeholder="Ringkasan kegiatan" />
-        <TextArea label="Hasil pembinaan" rows={2} value={form.results} onChange={set("results")} maxLength={20000} placeholder="Hasil atau tindak lanjut" />
+        <TextArea label="Hasil sosialisasi" rows={2} value={form.results} onChange={set("results")} maxLength={20000} placeholder="Hasil atau tindak lanjut" />
         <Select label="Status" value={form.status} onChange={set("status")} options={REALISATION_STATUS_OPTIONS} />
         <Select label="Visibilitas" value={form.visibility} onChange={set("visibility")} options={VISIBILITY_OPTIONS} />
       </div>

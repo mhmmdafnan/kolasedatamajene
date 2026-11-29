@@ -215,7 +215,7 @@ CREATE TABLE IF NOT EXISTS general_content (
 ) ENGINE=InnoDB;
 
 INSERT IGNORE INTO general_content (id, title, body) VALUES
-(1, 'Pembinaan Statistik', 'Halaman informasi umum pembinaan statistik. Super admin dapat memperbarui penjelasan ini melalui aplikasi.');
+(1, 'Sosialisasi Statistik', 'Halaman informasi umum sosialisasi statistik. Super admin dapat memperbarui penjelasan ini melalui aplikasi.');
 
 -- ---------------------------------------------------------------------
 -- Audit log: siapa melakukan apa, kapan, dari IP mana.
@@ -233,6 +233,30 @@ CREATE TABLE IF NOT EXISTS activity_logs (
   INDEX idx_activity_logs_entity (entity_type, entity_id),
   INDEX idx_activity_logs_user (user_id, created_at),
   INDEX idx_activity_logs_created (created_at)
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------
+-- Statistik penggunaan: hanya angka rekap per hari, tanpa IP/identitas.
+-- ---------------------------------------------------------------------
+-- Kunjungan per halaman per hari.
+-- visitors = pengunjung yang baru pertama kali datang hari itu (perkiraan, dari penanda di browser).
+CREATE TABLE IF NOT EXISTS stat_page_views (
+  view_date DATE NOT NULL,
+  page VARCHAR(40) NOT NULL,
+  views INT UNSIGNED NOT NULL DEFAULT 0,
+  visitors INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (view_date, page)
+) ENGINE=InnoDB;
+
+-- Berapa kali sebuah file dibuka/diunduh per hari.
+-- Tanpa foreign key supaya rekap tetap ada walau dokumennya dihapus.
+CREATE TABLE IF NOT EXISTS stat_downloads (
+  download_date DATE NOT NULL,
+  entity_type ENUM('document','legal_basis','team_sk') NOT NULL,
+  entity_id BIGINT UNSIGNED NOT NULL,
+  downloads INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (download_date, entity_type, entity_id),
+  KEY idx_stat_downloads_entity (entity_type, entity_id)
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------

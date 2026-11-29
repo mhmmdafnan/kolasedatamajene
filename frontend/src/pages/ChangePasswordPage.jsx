@@ -3,6 +3,7 @@ import { KeyRound } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import PageTitle from "../components/ui/PageTitle";
+import PasswordInput from "../components/ui/PasswordInput";
 
 function passwordProblems(pw, { current, email }) {
   const problems = [];
@@ -62,11 +63,11 @@ export default function ChangePasswordPage({ forced = false, onDone }) {
         {error && <div className="alert alert-error">{error}</div>}
         <label>
           Password saat ini
-          <input type="password" autoComplete="current-password" value={form.current} onChange={(e) => setForm({ ...form, current: e.target.value })} required />
+          <PasswordInput autoComplete="current-password" value={form.current} onChange={(e) => setForm({ ...form, current: e.target.value })} required />
         </label>
         <label>
           Password baru
-          <input type="password" autoComplete="new-password" value={form.next} onChange={(e) => setForm({ ...form, next: e.target.value })} required minLength={12} />
+          <PasswordInput autoComplete="new-password" value={form.next} onChange={(e) => setForm({ ...form, next: e.target.value })} required minLength={12} />
           {form.next && (
             <small className={problems.length ? "file-check bad" : "file-check ok"}>
               {problems.length ? `Password ${problems.join(", ")}.` : "Password memenuhi syarat."}
@@ -75,7 +76,7 @@ export default function ChangePasswordPage({ forced = false, onDone }) {
         </label>
         <label>
           Ulangi password baru
-          <input type="password" autoComplete="new-password" value={form.confirm} onChange={(e) => setForm({ ...form, confirm: e.target.value })} required />
+          <PasswordInput autoComplete="new-password" value={form.confirm} onChange={(e) => setForm({ ...form, confirm: e.target.value })} required />
           {mismatch && <small className="file-check bad">Konfirmasi tidak sama.</small>}
         </label>
         <button className="btn btn-primary btn-full" disabled={submitting}>

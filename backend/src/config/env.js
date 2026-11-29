@@ -6,7 +6,7 @@ export const env = {
   frontendOrigin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173',
   jwtSecret: process.env.JWT_SECRET || '',
   cookieSecure: process.env.COOKIE_SECURE === 'true',
-  maxUploadMb: Math.max(1, Number(process.env.MAX_UPLOAD_MB || 15)),
+  maxUploadMb: Math.max(1, Number(process.env.MAX_UPLOAD_MB || 5)),
   db: {
     host: process.env.DB_HOST || '127.0.0.1',
     port: Number(process.env.DB_PORT || 3306),
